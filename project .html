@@ -1,0 +1,627 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Just For You ❤️</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #190b28, #532443, #210e30);
+    color: white;
+    font-family: Georgia, serif;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+.card {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    padding: 35px 25px;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    text-align: center;
+    box-shadow: 0 10px 50px #0005;
+    z-index: 1;
+}
+
+h1 {
+    color: #ffb6c1;
+    font-size: clamp(28px, 7vw, 40px);
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.8;
+    margin: 15px 0;
+    color: #f3dce7;
+}
+
+button {
+    padding: 13px 25px;
+    margin: 10px 5px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #ffb6c1, #ff87ab);
+    color: #421b32;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #ff87ab66;
+}
+
+button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 4px;
+}
+
+.secondary {
+    background: transparent;
+    border: 1px solid #ffb6c1;
+    color: white;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+    animation: fadeIn 0.8s ease;
+}
+
+/* Page transition */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Teddy bear animation */
+
+.toy {
+    position: relative;
+    width: 140px;
+    margin: 20px auto;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+.teddy {
+    display: inline-block;
+    font-size: 105px;
+    animation: wave 2.5s ease-in-out infinite;
+}
+
+.toy-heart {
+    position: absolute;
+    right: 0;
+    bottom: 5px;
+    font-size: 35px;
+    animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes wave {
+    0%, 100% {
+        transform: rotate(-8deg);
+    }
+
+    50% {
+        transform: rotate(8deg);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.25);
+    }
+}
+
+/* Dancing teddy */
+
+.dancing {
+    animation: dance 0.6s ease-in-out infinite !important;
+}
+
+@keyframes dance {
+    0%, 100% {
+        transform: rotate(-20deg) scale(1);
+    }
+
+    50% {
+        transform: rotate(20deg) scale(1.1);
+    }
+}
+
+/* Floating hearts */
+
+.floating-heart {
+    position: fixed;
+    bottom: -50px;
+    color: #ff90b3;
+    pointer-events: none;
+    animation: floatUp 10s linear infinite;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: translateY(-120vh) rotate(45deg);
+        opacity: 0;
+    }
+}
+
+/* Personal letter */
+
+#letter {
+    white-space: pre-wrap;
+    text-align: left;
+    overflow-wrap: anywhere;
+    padding: 20px;
+    line-height: 1.9;
+    background: #ffffff0a;
+    border-radius: 15px;
+}
+
+#funnyMessage {
+    color: #ffb6c1;
+    min-height: 65px;
+}
+
+#response {
+    color: #ffb6c1;
+}
+
+.whatsapp {
+    background: #25D366;
+    color: #073b20;
+}
+
+/* Progress dots */
+
+.dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 25px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 20px;
+    background: #ffffff40;
+}
+
+.dot.active {
+    width: 28px;
+    background: #ffb6c1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .floating-heart {
+        display: none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <!-- PAGE 1 -->
+
+    <section class="page active" id="page1">
+
+        <div class="toy">
+            <div class="teddy">🧸</div>
+            <div class="toy-heart">❤️</div>
+        </div>
+
+        <h1>Hellooooo! 👀</h1>
+
+        <p>Special delivery for a very special person!</p>
+
+        <p>
+            I was going to send you a normal message...
+            But then the computer science student in me
+            decided to make a whole website instead. 😂
+        </p>
+
+        <button onclick="showPage(2)">
+            Okay, Show Me 🙄❤️
+        </button>
+
+    </section>
+
+
+    <!-- PAGE 2 -->
+
+    <section class="page" id="page2">
+
+        <div class="toy">
+            <div class="teddy" id="danceTeddy">🧸</div>
+            <div class="toy-heart">💕</div>
+        </div>
+
+        <h1>A Little Surprise!</h1>
+
+        <p>
+            I hired this little teddy to entertain you.
+            Unfortunately, his only talent is dancing. 😂
+        </p>
+
+        <button onclick="makeSmile()">
+            Make Teddy Dance!
+        </button>
+
+        <p id="funnyMessage" role="status"></p>
+
+        <button onclick="showPage(3)">
+            Something I Want To Say ❤️
+        </button>
+
+    </section>
+
+
+    <!-- PAGE 3 -->
+
+    <section class="page" id="page3">
+
+        <div class="toy">
+            <div class="teddy">💌</div>
+        </div>
+
+        <h1>From My Heart...</h1>
+
+        <p id="letter"></p>
+
+        <button class="secondary" onclick="finishLetter()">
+            Read Full Letter
+        </button>
+
+        <button onclick="showPage(4)">
+            One Last Thing ❤️
+        </button>
+
+    </section>
+
+
+    <!-- PAGE 4 -->
+
+    <section class="page" id="page4">
+
+        <div class="toy">
+            <div class="teddy">🧸</div>
+            <div class="toy-heart">❤️</div>
+        </div>
+
+        <h1>Can We Start Again?</h1>
+
+        <p>
+            I cannot change our past, but I would love
+            a chance to make our future better.
+        </p>
+
+        <p>
+            Whatever you decide, I will respect your feelings.
+        </p>
+
+        <button onclick="answer('yes')">
+            Can U My Life Partner ❤️
+        </button>
+
+        <button class="secondary" onclick="answer('friend')">
+            We Can Be Friends 🫂
+        </button>
+
+
+
+        <p id="response" role="status"></p>
+
+        <button class="whatsapp"
+                id="sendButton"
+                onclick="sendWhatsApp()"
+                hidden>
+
+            Share My Response on WhatsApp
+
+        </button>
+
+    </section>
+
+
+    <!-- Progress indicator -->
+
+    <div class="dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+    </div>
+
+</div>
+
+
+<script>
+
+// ==========================================
+// WRITE YOUR PERSONAL LETTER HERE (PAGE 3)
+// ==========================================
+
+const message = `Hey..........,
+
+I am sorry for the late of this mgs and i know i hurts u more....
+
+I am really sorry for everything and i know i am reason for break up.
+
+Yaah fine i only told we can't be together but i didn't said its impossible right... so lets make it....
+
+And i can't promise we will not get misundertand and not to fight and but i will try my best.
+
+And one sec sryyyyyyyyy😓😔...
+
+And i dont know in yyyy our relationship this much confusion😔🤔.....
+
+And if any grammatical or spelling mistake kindly....... 😁😂😅
+
+And i hope u just smiled
+
+And one sec for late...😁
+
+With love,
+Perarasu ❤️`;
+
+
+
+// ==========================================
+// ENTER YOUR WHATSAPP NUMBER HERE
+// ==========================================
+
+const phone = "918438657814";
+
+
+let typingTimer;
+let selectedResponse = "";
+
+
+// Page navigation
+
+function showPage(number) {
+
+    clearInterval(typingTimer);
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById("page" + number)
+        .classList.add("active");
+
+    document.querySelectorAll(".dot").forEach((dot, index) => {
+
+        dot.classList.toggle("active", index === number - 1);
+
+    });
+
+    if (number === 3) {
+        typeLetter();
+    }
+
+    window.scrollTo(0, 0);
+}
+
+
+// Funny teddy messages
+
+let jokeIndex = 0;
+let danceTimer;
+
+const funnyMessages = [
+
+    "Look at him! Even teddy has better dance moves than me. 😂",
+
+    "Teddy.exe is running successfully! 🧸",
+
+    "He demanded payment in chocolates. 🍫",
+
+    "No actual coding skills. Just cuteness. 😂",
+
+    "Okay, I admit it. Teddy is the main character now. ❤️"
+
+];
+
+
+function makeSmile() {
+
+    const teddy = document.getElementById("danceTeddy");
+
+    teddy.classList.add("dancing");
+
+    document.getElementById("funnyMessage").textContent =
+        funnyMessages[jokeIndex];
+
+    jokeIndex = (jokeIndex + 1) % funnyMessages.length;
+
+    clearTimeout(danceTimer);
+
+    danceTimer = setTimeout(() => {
+        teddy.classList.remove("dancing");
+    }, 3000);
+
+}
+
+
+// Typewriter animation
+
+function typeLetter() {
+
+    let i = 0;
+
+    const letters = Array.from(message);
+    const letter = document.getElementById("letter");
+
+    letter.textContent = "";
+
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        finishLetter();
+        return;
+    }
+
+    typingTimer = setInterval(() => {
+
+        letter.textContent += letters[i];
+
+        i++;
+
+        if (i >= letters.length) {
+            clearInterval(typingTimer);
+        }
+
+    }, 30);
+
+}
+
+
+function finishLetter() {
+
+    clearInterval(typingTimer);
+
+    document.getElementById("letter").textContent = message;
+
+}
+
+
+// Response buttons
+
+function answer(choice) {
+
+    const responses = {
+
+        yes: "yes ofcourse😁❤️😍. ❤️",
+
+        friend: "I'd prefer that we stay friends. 🫂",
+
+
+
+    };
+
+    selectedResponse = responses[choice];
+
+    document.getElementById("response").textContent =
+        "Thank you for being honest. I'll respect your decision. ❤️";
+
+    document.getElementById("sendButton").hidden = false;
+
+}
+
+
+// WhatsApp integration
+
+function sendWhatsApp() {
+
+    if (!selectedResponse) return;
+
+    if (!/^[1-9][0-9]{7,14}$/.test(phone)) {
+
+        alert("Please configure the WhatsApp number first.");
+
+        return;
+    }
+
+    const url = "https://wa.me/" + phone +
+        "?text=" + encodeURIComponent(selectedResponse);
+
+    window.open(url, "_blank", "noopener,noreferrer");
+
+}
+
+
+// Floating hearts background
+
+for (let i = 0; i < 25; i++) {
+
+    const heart = document.createElement("span");
+
+    heart.className = "floating-heart";
+
+    heart.textContent = "♥";
+
+    heart.setAttribute("aria-hidden", "true");
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (12 + Math.random() * 25) + "px";
+
+    heart.style.animationDelay =
+        -Math.random() * 10 + "s";
+
+    heart.style.animationDuration =
+        (8 + Math.random() * 7) + "s";
+
+    document.body.appendChild(heart);
+
+}
+
+</script>
+
+</body>
+</html>
